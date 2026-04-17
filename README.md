@@ -14,7 +14,7 @@
 
 ## Overview
 
-`the-joy-of-diagraming` turns natural language descriptions into polished SVG diagrams, then exports them as high-resolution PNG via `rsvg-convert`. It ships with **7 visual styles** and deep knowledge of AI/Agent domain patterns (RAG, Agentic Search, Mem0, Multi-Agent, Tool Call flows), plus full support for all 14 UML diagram types.
+`the-joy-of-diagraming` turns natural language descriptions into polished SVG diagrams, then exports them as high-resolution PNG via `@resvg/resvg-js`. It ships with **7 visual styles** and deep knowledge of AI/Agent domain patterns (RAG, Agentic Search, Mem0, Multi-Agent, Tool Call flows), plus full support for all 14 UML diagram types.
 
 ```
 User: "Generate a Mem0 memory architecture diagram, dark style"
@@ -28,7 +28,7 @@ User: "Generate a Mem0 memory architecture diagram, dark style"
 
 ## Showcase
 
-> All samples exported at 1920px width (2× retina) via `rsvg-convert`. PNG is lossless and the right choice for technical diagrams — sharp edges, no JPEG compression artifacts on text/lines.
+> All samples exported at 1920px width (2× retina) via `@resvg/resvg-js`. PNG is lossless and the right choice for technical diagrams — sharp edges, no JPEG compression artifacts on text/lines.
 
 ### Style 1 — Flat Icon (default)
 *Mem0 Memory Architecture — white background, semantic arrows, layered memory system*
@@ -131,20 +131,20 @@ Keep the look minimal, white, precise, and modern with clean green-accented arro
 - **Product icons** — 40+ products with brand colors: OpenAI, Anthropic, Pinecone, Weaviate, Kafka, PostgreSQL…
 - **Swim lane grouping** — automatic layer labeling for complex architectures
 - **SVG + PNG output** — SVG for editing, 1920px PNG for embedding
-- **rsvg-convert compatible** — no external font fetching, pure inline SVG
+- **zero system dependencies (@resvg/resvg-js + fast-xml-parser, pure npm)** — no external font fetching, pure inline SVG
 
 ---
 
 ## Installation
 
 ```bash
-npx skills add the-glitch-king/the-joy-of-diagraming
+npx skills add TheGlitchKing/the-joy-of-diagraming
 ```
 
 This skill is installed from the GitHub repository. The npm package page is the public package/distribution page:
 
 ```text
-https://www.npmjs.com/package/@the-glitch-king/the-joy-of-diagraming
+https://www.npmjs.com/package/@TheGlitchKing/the-joy-of-diagraming
 ```
 
 Do not use the npm package name with `skills add`, because the CLI resolves install sources as GitHub/local paths.
@@ -152,7 +152,7 @@ Do not use the npm package name with `skills add`, because the CLI resolves inst
 ## Update
 
 ```bash
-npx skills add the-glitch-king/the-joy-of-diagraming --force -g -y
+npx skills add TheGlitchKing/the-joy-of-diagraming --force -g -y
 ```
 
 Re-run `add --force` to pull the latest version of this skill.
@@ -160,23 +160,23 @@ Re-run `add --force` to pull the latest version of this skill.
 Or clone directly:
 
 ```bash
-git clone https://github.com/the-glitch-king/the-joy-of-diagraming.git ~/.claude/skills/the-joy-of-diagraming
+git clone https://github.com/TheGlitchKing/the-joy-of-diagraming.git ~/.claude/skills/the-joy-of-diagraming
 ```
 
 ---
 
 ## Requirements
 
+**Node.js ≥ 14** is the only requirement. No system packages needed.
+
+After installing the skill, run `npm install` once inside the skill directory to pull down the two npm dependencies (`@resvg/resvg-js` for PNG export and `fast-xml-parser` for SVG validation):
+
 ```bash
-# macOS
-brew install librsvg
-
-# Ubuntu/Debian
-sudo apt install librsvg2-bin
-
-# Verify
-rsvg-convert --version
+cd ~/.claude/skills/the-joy-of-diagraming
+npm install
 ```
+
+That's it — no `librsvg`, no `rsvg-convert`, no Python.
 
 ---
 
@@ -515,11 +515,11 @@ the-joy-of-diagraming/
 
 | Symptom | Cause | Fix |
 |---------|-------|-----|
-| PNG is blank or all-black | `@import url()` in SVG — rsvg-convert can't fetch fonts | Remove `@import`, use system font stack |
-| PNG not generated | `rsvg-convert` not installed | `brew install librsvg` (macOS) or `apt install librsvg2-bin` |
-| Diagram cut off at bottom | ViewBox height too short | Increase `height` in `viewBox="0 0 960 <height>"` |
-| Text overflowing boxes | Labels too long | Add `text-anchor="middle"` + `<clipPath>` or shorten label |
-| Icons not rendering | External CDN URL in rsvg-convert context | Use inline SVG paths from `references/icons.md` |
+| PNG not generated | `npm install` not run in skill directory | `cd ~/.claude/skills/the-joy-of-diagraming && npm install` |
+| PNG is blank or all-black | `@import url()` in SVG — breaks resvg-js font loading | Remove `@import`, use system font stack in `<style>` tag |
+| Diagram cut off at bottom | Canvas height too short for number of layers | Use the height formula: `last_container_bottom + 130` |
+| Labels clipping inside nodes | Node width too narrow | Minimum width = `max(160, label.length × 9 + 40)` |
+| Icons not rendering | External CDN URL in SVG | Use inline SVG paths from `references/icons.md` |
 
 ---
 

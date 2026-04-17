@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "semantic-pages": {
+      "command": "npx",
+      "args": ["-y", "@theglitchking/semantic-pages", "--notes", ".claude/.vault"]
+    }
+  }
+}

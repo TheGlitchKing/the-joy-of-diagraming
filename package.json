@@ -1,12 +1,52 @@
 {
-  "name": "template-ai-workspace",
-  "version": "1.0.0",
-  "private": true,
-  "engines": {
-    "node": ">=20.0.0"
+  "name": "@theglitchking/the-joy-of-diagraming",
+  "version": "1.0.4",
+  "description": "Generate production-quality SVG technical diagrams (architecture, flowchart, UML, ER, sequence, etc.) with 7 built-in styles. Export as SVG+PNG.",
+  "main": "SKILL.md",
+  "keywords": [
+    "claude-code",
+    "skill",
+    "diagram",
+    "svg",
+    "architecture",
+    "flowchart",
+    "uml",
+    "sequence-diagram",
+    "er-diagram",
+    "visualization"
+  ],
+  "author": "the-glitch-king",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TheGlitchKing/the-joy-of-diagraming.git"
   },
-  "devDependencies": {
-    "@theglitchking/hit-em-with-the-docs": "latest",
-    "@theglitchking/semantic-pages": "latest"
+  "bugs": {
+    "url": "https://github.com/TheGlitchKing/the-joy-of-diagraming/issues"
+  },
+  "homepage": "https://github.com/TheGlitchKing/the-joy-of-diagraming#readme",
+  "files": [
+    "SKILL.md",
+    "README.md",
+    "README.zh.md",
+    "LICENSE",
+    "references/",
+    "scripts/",
+    "fixtures/",
+    "templates/",
+    "assets/"
+  ],
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "scripts": {
+    "test":     "node scripts/test-all-styles.js",
+    "validate": "node scripts/validate-svg.js",
+    "generate": "node scripts/generate-from-template.js",
+    "export":   "node scripts/generate-diagram.js"
+  },
+  "dependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "fast-xml-parser": "^5.7.0"
   }
 }

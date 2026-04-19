@@ -31,6 +31,10 @@ agentloture.svg
 *.swp
 *.swo
 
-# Node (if any)
+# Node
 node_modules/
 package-lock.json
+*.tgz
+.claude/.the-joy-of-diagraming-update-cache.json
+.claude/settings.local.json
+.planning/

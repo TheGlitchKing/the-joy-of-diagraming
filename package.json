@@ -1,10 +1,12 @@
 {
   "name": "@theglitchking/the-joy-of-diagraming",
-  "version": "1.0.4",
+  "version": "2.0.0",
   "description": "Generate production-quality SVG technical diagrams (architecture, flowchart, UML, ER, sequence, etc.) with 7 built-in styles. Export as SVG+PNG.",
-  "main": "SKILL.md",
+  "type": "module",
+  "main": "skills/the-joy-of-diagraming/SKILL.md",
   "keywords": [
     "claude-code",
+    "plugin",
     "skill",
     "diagram",
     "svg",
@@ -25,27 +27,32 @@
     "url": "https://github.com/TheGlitchKing/the-joy-of-diagraming/issues"
   },
   "homepage": "https://github.com/TheGlitchKing/the-joy-of-diagraming#readme",
+  "publishConfig": {
+    "access": "public"
+  },
   "files": [
-    "SKILL.md",
+    ".claude-plugin/",
+    "commands/",
+    "hooks/",
+    "scripts/link-skills.js",
+    "skills/",
     "README.md",
     "README.zh.md",
     "LICENSE",
-    "references/",
-    "scripts/",
-    "fixtures/",
-    "templates/",
-    "assets/"
+    "CHANGELOG.md"
   ],
   "engines": {
-    "node": ">=14.0.0"
+    "node": ">=20.0.0"
   },
   "scripts": {
-    "test":     "node scripts/test-all-styles.js",
-    "validate": "node scripts/validate-svg.js",
-    "generate": "node scripts/generate-from-template.js",
-    "export":   "node scripts/generate-diagram.js"
+    "test":     "node skills/the-joy-of-diagraming/scripts/test-all-styles.js",
+    "validate": "node skills/the-joy-of-diagraming/scripts/validate-svg.js",
+    "generate": "node skills/the-joy-of-diagraming/scripts/generate-from-template.js",
+    "export":   "node skills/the-joy-of-diagraming/scripts/generate-diagram.js",
+    "postinstall": "node scripts/link-skills.js"
   },
   "dependencies": {
+    "@theglitchking/claude-plugin-runtime": "^0.1.0",
     "@resvg/resvg-js": "^2.6.2",
     "fast-xml-parser": "^5.7.0"
   }

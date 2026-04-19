@@ -1,0 +1,46 @@
+{
+  "name": "the-joy-of-diagraming-marketplace",
+  "owner": {
+    "name": "TheGlitchKing",
+    "email": "theglitchking@users.noreply.github.com"
+  },
+  "metadata": {
+    "description": "Official marketplace for the-joy-of-diagraming - SVG technical diagram generator with 7 built-in styles.",
+    "version": "2.0.0"
+  },
+  "plugins": [
+    {
+      "name": "the-joy-of-diagraming",
+      "description": "Generate production-quality SVG technical diagrams (architecture, flowchart, UML, ER, sequence, etc.) with 7 built-in styles. Export as SVG+PNG via @resvg/resvg-js.",
+      "version": "2.0.0",
+      "author": {
+        "name": "TheGlitchKing"
+      },
+      "homepage": "https://github.com/TheGlitchKing/the-joy-of-diagraming",
+      "repository": "https://github.com/TheGlitchKing/the-joy-of-diagraming.git",
+      "license": "MIT",
+      "keywords": [
+        "diagram",
+        "svg",
+        "architecture",
+        "flowchart",
+        "uml",
+        "sequence-diagram",
+        "er-diagram",
+        "visualization",
+        "claude-code"
+      ],
+      "category": "productivity",
+      "tags": [
+        "diagram",
+        "svg",
+        "visualization"
+      ],
+      "source": {
+        "source": "npm",
+        "package": "@theglitchking/the-joy-of-diagraming"
+      },
+      "strict": true
+    }
+  ]
+}
